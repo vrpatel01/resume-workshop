@@ -112,6 +112,16 @@ def test_a_commit_made_with_a_work_or_personal_email_is_blocked(repo):
     assert "commit" in kinds(guard.check_history(repo))
 
 
+def test_githubs_own_web_committer_address_is_allowed_but_not_its_whole_domain(repo):
+    run(repo, "add", ".")
+    run(repo, "-c", "user.email=noreply@github.com", "commit", "-q", "-m", "x")
+    assert guard.check_history(repo) == []
+    (repo / "b.md").write_text("b\n", encoding="utf-8")
+    run(repo, "add", ".")
+    run(repo, "-c", "user.email=" + "someone@" + "github.com", "commit", "-q", "-m", "y")
+    assert "commit" in kinds(guard.check_history(repo))
+
+
 def test_commits_with_a_noreply_email_pass(repo):
     run(repo, "add", ".")
     run(repo, "commit", "-q", "-m", "x")

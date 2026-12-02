@@ -26,6 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEMO_MARKER = ".demo-data"
+ALLOWED_EXACT = {"noreply@github.com"}   # the committer GitHub itself records for commits made in its web interface
 ALLOWED_EMAIL = re.compile(r"@(example\.(org|com|net)|[\w.-]+\.(test|invalid|example)|users\.noreply\.github\.com|noreply\.github\.com|noreply\.anthropic\.com|anthropic\.com)$", re.I)
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 PHONE = re.compile(r"(?<![\w.])\+\d{1,3}[ -]?\d[\d -]{7,}\d(?![\w])")
@@ -164,7 +165,7 @@ def scan(root: Path, files: list[str] | None = None, terms: list[tuple[str, str]
                 elif needle in low:
                     found.append(Finding(where, f"contains a private {kind}"))
             for match in EMAIL.finditer(line):
-                if not ALLOWED_EMAIL.search(match.group(0)):
+                if match.group(0).lower() not in ALLOWED_EXACT and not ALLOWED_EMAIL.search(match.group(0)):
                     found.append(Finding(where, "contains an email address outside the allowed domains"))
             for match in PHONE.finditer(line):
                 if not _fake_phone(match.group(0)):
@@ -182,7 +183,7 @@ def check_history(root: Path) -> list[Finding]:
     for line in out.splitlines():
         sha, *emails = line.split()
         for email in emails:
-            if not ALLOWED_EMAIL.search(email):
+            if email.lower() not in ALLOWED_EXACT and not ALLOWED_EMAIL.search(email):
                 found.append(Finding(f"commit {sha}", "has an author or committer email outside the allowed no-reply domains"))
                 break
     return found
