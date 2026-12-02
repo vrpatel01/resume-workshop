@@ -9,7 +9,9 @@ This repository is public; the owner's real data lives in workspace/ (ignored by
   1. Structure: nothing under workspace/, no PDF/Word/zip files, no profile.yaml outside examples/, no oversized files.
   2. Content: the private terms (the name, email, phone, employer and links in workspace/config/profile.yaml, plus any lines in
      workspace/.private-terms.txt), any email address outside the allowed domains, phone-like numbers, and secret-looking tokens.
-  3. History: every commit's author and committer email must be an allowed (no-reply or example) address.
+  3. Deliberately public strings (for example this repository's own URL) are listed, one per line, in
+     workspace/.public-allowed.txt; exactly those strings are ignored, everything else on the line is still checked.
+  4. History: every commit's author and committer email must be an allowed (no-reply or example) address.
 
 It reports file, line and the kind of problem. It never prints the matched value, so its output is safe to paste into a log.
 Exit status 0 means clean, 1 means a problem was found.
@@ -35,6 +37,7 @@ SECRETS = (
 )
 BLOCKED_SUFFIXES = {".pdf", ".docx", ".doc", ".zip", ".7z", ".rar", ".db", ".sqlite", ".pem", ".key", ".p12", ".pfx"}
 MAX_BYTES = 1_500_000
+MAX_SCREENSHOT_BYTES = 600_000
 
 
 @dataclass(frozen=True)
@@ -104,6 +107,15 @@ def _fake_phone(text: str) -> bool:
     return re.search(r"0{7,}", digits) is not None or re.search(r"5550[01]\d\d", digits) is not None
 
 
+def public_allowed(root: Path) -> list[str]:
+    """Exact strings the owner has marked as deliberately public (workspace/.public-allowed.txt), longest first."""
+    path = root / "workspace" / ".public-allowed.txt"
+    if not path.is_file():
+        return []
+    lines = [l.strip() for l in path.read_text(encoding="utf-8").splitlines()]
+    return sorted((l for l in lines if len(l) >= 8 and not l.startswith("#")), key=len, reverse=True)
+
+
 def _is_text(raw: bytes) -> bool:
     return b"\0" not in raw[:4096]
 
@@ -111,6 +123,7 @@ def _is_text(raw: bytes) -> bool:
 def scan(root: Path, files: list[str] | None = None, terms: list[tuple[str, str]] | None = None) -> list[Finding]:
     files = candidate_files(root) if files is None else files
     terms = private_terms(root) if terms is None else terms
+    public = public_allowed(root)
     found: list[Finding] = []
     for rel in files:
         path = root / rel
@@ -123,6 +136,12 @@ def scan(root: Path, files: list[str] | None = None, terms: list[tuple[str, str]
         if path.suffix.lower() in BLOCKED_SUFFIXES:
             found.append(Finding(rel, f"is a {path.suffix.lower()} file (documents, archives, databases and keys are not published)"))
             continue
+        if path.suffix.lower() == ".png" and rel.startswith("docs/screenshots/"):
+            # README screenshots, made only from the demo data by scripts/make_screenshots.py. Pixels cannot be scanned, so the
+            # rule is: only that folder, only PNG, and a size cap. Look at every new screenshot before committing it.
+            if path.stat().st_size > MAX_SCREENSHOT_BYTES:
+                found.append(Finding(rel, f"is a screenshot larger than {MAX_SCREENSHOT_BYTES // 1000} KB"))
+            continue
         if path.name == "profile.yaml" and parts[0] != "examples":
             found.append(Finding(rel, "is a profile.yaml outside examples/"))
         if path.stat().st_size > MAX_BYTES:
@@ -133,6 +152,8 @@ def scan(root: Path, files: list[str] | None = None, terms: list[tuple[str, str]
             found.append(Finding(rel, "is a binary file"))
             continue
         for number, line in enumerate(raw.decode("utf-8", errors="replace").splitlines(), 1):
+            for allowed in public:
+                line = re.sub(re.escape(allowed), "", line, flags=re.I)
             low = line.lower()
             where = f"{rel}:{number}"
             for kind, term in terms:

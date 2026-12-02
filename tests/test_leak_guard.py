@@ -121,3 +121,26 @@ def test_commits_with_a_noreply_email_pass(repo):
 def test_this_repository_workspace_is_ignored_by_its_own_gitignore():
     text = (Path(__file__).resolve().parents[1] / ".gitignore").read_text(encoding="utf-8")
     assert "/workspace/" in text.splitlines()
+
+
+PNG = bytes([137]) + b"PNG"
+
+
+def test_screenshots_are_allowed_only_as_small_pngs_in_the_screenshots_folder(repo):
+    shots = repo / "docs" / "screenshots"
+    shots.mkdir(parents=True)
+    (shots / "ok.png").write_bytes(PNG + bytes(1000))
+    assert guard.scan(repo) == []
+    (shots / "big.png").write_bytes(PNG + bytes(700_000))
+    assert "screenshot larger" in kinds(guard.scan(repo))
+    (repo / "elsewhere.png").write_bytes(PNG + bytes(10))
+    assert "elsewhere.png: is a binary file" in kinds(guard.scan(repo))
+
+
+def test_a_deliberately_public_string_is_ignored_but_the_rest_of_the_line_is_still_checked(repo):
+    real_workspace(repo)
+    (repo / "workspace" / ".public-allowed.txt").write_text("github.com/qmarlowe/project\n", encoding="utf-8")
+    (repo / "a.md").write_text("Clone https://github.com/qmarlowe/project.git and see linkedin.com/in/qmarlowe\n", encoding="utf-8")
+    assert "private link" in kinds(guard.scan(repo))
+    (repo / "a.md").write_text("Clone https://github.com/qmarlowe/project.git\n", encoding="utf-8")
+    assert guard.scan(repo) == []
