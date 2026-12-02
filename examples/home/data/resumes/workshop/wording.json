@@ -1,0 +1,186 @@
+{
+  "_about": "Demo wording bank (fictional). Facts come from MASTER_SOURCE.md. Replace with your own wordings.",
+  "lint": {
+    "tell_words": [
+      "leveraged",
+      "spearheaded",
+      "synergy"
+    ],
+    "tell_patterns": [
+      "not just"
+    ],
+    "motifs": [],
+    "max_words": 40
+  },
+  "bullets": [
+    {
+      "id": "latency",
+      "title": "Report latency",
+      "theme": "performance",
+      "sources": [
+        "EX-1"
+      ],
+      "current": "Cut report latency by 40% across 3 services by adding caching and indexing to the reporting API.",
+      "alternates": [
+        {
+          "label": "Shorter",
+          "text": "Cut report latency 40% across 3 services with caching and indexing."
+        },
+        {
+          "label": "Names the stake",
+          "text": "Made the reporting API 40% faster across 3 services, so support staff stopped waiting on reports."
+        }
+      ],
+      "scores": [
+        "Demo score: 7.5 (fictional)"
+      ],
+      "notes": [
+        "Names a system, a measured change and how it was done."
+      ]
+    },
+    {
+      "id": "lookup",
+      "title": "Order lookup tool",
+      "theme": "tooling",
+      "sources": [
+        "EX-2"
+      ],
+      "current": "Built an internal FastAPI service that lets support staff look up order status without asking engineering.",
+      "alternates": [
+        {
+          "label": "With the measured change",
+          "text": "Replaced a 2 hour manual order lookup with a 10 minute self-service step in an internal FastAPI tool."
+        }
+      ],
+      "scores": [],
+      "notes": [
+        "Open question: who measured the 2 hours? See the Questions screen."
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "Automated tests",
+      "theme": "quality",
+      "sources": [
+        "EX-3"
+      ],
+      "current": "Wrote the automated tests that run on every pull request, so releases stopped depending on manual checks.",
+      "alternates": [
+        {
+          "label": "With the count",
+          "text": "Grew the automated suite from 0 to 120 tests, run on every pull request, so releases stopped depending on manual checks."
+        }
+      ],
+      "scores": [],
+      "notes": []
+    }
+  ],
+  "summaries": [
+    {
+      "label": "S1: tests first",
+      "kind": "own",
+      "scores": "Demo only",
+      "where": "Backend flavor",
+      "text": "Software developer who builds small, dependable Python services and the tests that keep them honest."
+    },
+    {
+      "label": "S2: reporting",
+      "kind": "own",
+      "scores": "Demo only",
+      "where": "Data flavor",
+      "text": "Developer who turns slow, manual reporting into fast, checked, self-service tools."
+    }
+  ],
+  "skills_blocks": [
+    {
+      "label": "K1: backend",
+      "scores": "Demo only",
+      "kind": "own",
+      "lines": [
+        "Languages: Python, SQL",
+        "Backend: FastAPI, PostgreSQL",
+        "Tools: Docker, Git, automated testing"
+      ]
+    }
+  ],
+  "skill_chips": [
+    {
+      "group": "Languages",
+      "items": [
+        "Python",
+        "SQL"
+      ]
+    },
+    {
+      "group": "Backend",
+      "items": [
+        "FastAPI",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "group": "Tools",
+      "items": [
+        "Docker",
+        "Git",
+        "Automated testing"
+      ]
+    }
+  ],
+  "other": [
+    {
+      "label": "Example Corp heading",
+      "section": "Professional Experience",
+      "kind": "h3",
+      "text": "Software Developer, Example Corp (October 2023 – Present | Springfield, USA)"
+    },
+    {
+      "label": "Early Co heading",
+      "section": "Professional Experience",
+      "kind": "h3",
+      "text": "Python Developer (Intern), Early Co (June 2022 – August 2022 | Springfield, USA)"
+    }
+  ],
+  "scoreboards": [
+    {
+      "title": "Demo scoreboard (fictional reviewers)",
+      "note": "Means out of 10. Made up, to show the screen.",
+      "head": [
+        "Bullet",
+        "Mean"
+      ],
+      "rows": [
+        [
+          "Report latency",
+          7.5
+        ],
+        [
+          "Order lookup tool",
+          7.1
+        ],
+        [
+          "Automated tests",
+          6.8
+        ]
+      ]
+    }
+  ],
+  "standing": [
+    {
+      "tag": "Liked",
+      "text": "The latency bullet leads: it names a system, a measured change and the method."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-lookup-measure",
+      "q": "Who measured the 2 hour manual lookup, and how?",
+      "matters": "It lets the order-lookup bullet state the change with confidence."
+    },
+    {
+      "id": "q-own-part",
+      "q": "Which of the 12 releases did you run yourself, and which did the team run?",
+      "matters": "It lets the verbs be exact (Built, Wrote, Ran)."
+    }
+  ]
+}

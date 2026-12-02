@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="description" content="A local workspace for reviewing evidence, editing resume drafts and comparing PDF layouts.">
+<meta name="theme-color" content="#172d29">
+<title>Resume Workshop</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to workspace</a>
+<header class="studio-nav">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">W</span><span>Resume<br> Workshop</span></div>
+  <button id="menuToggle" aria-expanded="false" aria-controls="studioNav">Menu</button>
+  <nav id="studioNav" aria-label="Workspace">
+    <span class="nav-label">Make a resume</span>
+    <a class="tab on" href="#overview" data-view="overview">Overview</a>
+    <a class="tab" href="#review" data-view="review">Review wording <span id="rvCount" class="pill"></span></a>
+    <a class="tab" href="#workshop" data-view="workshop">Draft editor</a>
+    <a class="tab" href="#templates" data-view="templates">Templates</a>
+    <span class="nav-label">Reference</span>
+    <a class="tab" href="#library" data-view="library">Source library</a>
+    <a class="tab" href="#scores" data-view="scores">Panel feedback</a>
+    <a class="tab" href="#questions" data-view="questions">Owner questions <span id="qCount" class="pill"></span></a>
+    <a class="tab" href="#notes" data-view="notes">Private notes</a>
+  </nav>
+  <div class="nav-foot">
+    <span>Local workspace</span>
+    <button id="themeBtn" class="ghost" aria-label="Switch between dark and light theme">Light mode</button>
+  </div>
+</header>
+<span id="toast" class="toast" role="status" aria-live="polite"></span>
+
+<main id="main" tabindex="-1">
+  <section id="v-overview" class="view on">
+    <div class="page">
+      <header class="page-head"><p class="eyebrow">Workspace</p><h1>Your resume desk</h1>
+        <p>Pick up a draft or decide which evidence belongs on the page.</p></header>
+      <article class="desk-feature">
+        <p class="eyebrow">Current draft</p><h2 id="homeDraft">Loading draft…</h2>
+        <p class="desk-meta" id="homeMeta"></p><div id="homeOutline" class="outline"></div>
+        <div class="desk-actions"><a class="action primary-link" href="#workshop">Open draft editor</a><a class="action" href="#templates">Compare templates</a></div>
+      </article>
+      <div class="desk-steps">
+        <a href="#review"><span class="eyebrow">01 / Review</span><h2>Choose your wording</h2><p id="homeReview">Review the evidence behind each option.</p></a>
+        <a href="#questions"><span class="eyebrow">02 / Clarify</span><h2>Fill the gaps</h2><p id="homeQuestions">See the facts only you can confirm.</p></a>
+        <a href="#notes"><span class="eyebrow">03 / Handoff</span><h2>Leave a note</h2><p>Keep a thought here for the next conversation.</p></a>
+      </div>
+    </div>
+  </section>
+  <!-- ===================== REVIEW ===================== -->
+  <section id="v-review" class="view">
+    <h1 class="screen-reader">Review wording</h1>
+    <div class="rv" id="rv">
+      <aside class="rv-rail" aria-label="Achievements to review">
+        <div class="rv-rail-head">
+          <h2>Decision queue <span class="muted small" id="rvProgressText"></span></h2>
+          <div class="rv-progress" aria-hidden="true"><span id="rvProgressBar"></span></div>
+          <button id="rvQueueToggle" aria-expanded="false" aria-controls="rvList">Show decision list</button>
+          <div class="rv-filters" id="rvFilters" role="group" aria-label="Filter">
+            <button data-f="all" class="on">All</button>
+            <button data-f="todo">To decide</button>
+            <button data-f="owner">Needs you</button>
+            <button data-f="projects" id="rvProjects" hidden>New projects</button>
+            <button id="rvPanel" hidden>Reader panel</button>
+            <button id="rvAbout" class="ghost" title="The format rules and the research behind this round">About</button>
+          </div>
+        </div>
+        <div class="rv-list" id="rvList"></div>
+        <div class="rv-foot" id="rvFoot"></div>
+      </aside>
+      <section class="rv-main" id="rvMain" aria-live="polite"></section>
+    </div>
+  </section>
+
+  <!-- ===================== WORKSHOP ===================== -->
+  <section id="v-workshop" class="view">
+    <header class="editor-head"><div><p class="eyebrow">Compose</p><h1>Draft editor</h1></div>
+      <div class="print-actions"><button id="typeToggle" aria-expanded="false" aria-controls="typePanel" disabled>Type &amp; spacing</button>
+      <a class="action layout-link" href="#templates">Template: <strong id="activeTemplate">Original</strong></a></div></header>
+    <div class="toolbar">
+      <label>Draft
+        <select id="draftSel"></select>
+      </label>
+      <details class="draft-menu"><summary>Manage draft</summary><div>
+        <button id="newBtn">New draft</button><button id="dupBtn">Duplicate</button>
+        <button id="histBtn">Version history</button><button id="delBtn">Move to trash</button>
+      </div></details>
+      <button id="undoBtn" disabled>Undo</button>
+      <span class="sep"></span>
+      <div class="seg" role="group" aria-label="Editor mode">
+        <button id="modeStruct" class="on">Structured</button>
+        <button id="modeMd">Markdown</button>
+      </div>
+      <span class="sep"></span>
+      <label class="chk"><input type="checkbox" id="autoRender" checked> Auto-preview</label>
+      <button id="renderBtn">Preview PDF</button>
+      <button id="exportBtn" class="primary">Export PDF</button>
+      <a id="openPdf" class="btnlink" target="_blank" rel="noopener" hidden>Open PDF</a>
+      <a id="exportLink" class="btnlink" target="_blank" rel="noopener" hidden>Open saved export</a>
+      <span id="saveState" class="muted" role="status"></span>
+    </div>
+    <form id="typePanel" class="type-panel" aria-label="PDF type and spacing" hidden>
+      <fieldset id="typeFields"><legend>PDF type &amp; spacing</legend>
+        <div class="type-grid">
+          <label>Body size (pt)<input id="typeSize" type="number" min="9" max="12" step="any" placeholder="Auto · 9–12" inputmode="decimal"></label>
+          <label>Margins (mm)<input id="typeMargin" type="number" min="8" max="24" step="any" placeholder="Auto · 8–24" inputmode="decimal"></label>
+          <label>Line spacing (×)<input id="typeLeading" type="number" min="1.15" max="1.5" step="any" placeholder="Auto · 1.15–1.5" inputmode="decimal"></label>
+          <label class="type-balance"><input id="typeBalance" type="checkbox" checked> Balance short bullet endings</label>
+        </div>
+        <p class="small muted">Blank fields follow the template. An explicit size stays fixed, even if the draft needs another page. Balancing keeps a final phrase together when it fits without an extra line.</p>
+        <div class="print-actions"><button type="submit" class="primary">Apply &amp; preview</button>
+          <button type="button" id="typeReset">Restore defaults</button><span id="typeStatus" class="small muted" role="status"></span></div>
+      </fieldset>
+    </form>
+    <div id="buildIssue" class="build-issue" role="status" hidden><strong>PDF not generated.</strong>
+      <span id="buildReason"></span> <button id="editBlockedSkill" hidden>Edit skills</button></div>
+
+    <div class="panes" id="panes" data-pane="editor">
+      <div class="paneswitch" role="group" aria-label="Pane">
+        <button data-pane="bank">Wording bank</button>
+        <button data-pane="editor" class="on">Editor</button>
+        <button data-pane="preview">Preview</button>
+      </div>
+
+      <aside class="pane" id="bankPane" aria-label="Bank of wording">
+        <div class="pane-head">
+          <input id="bankSearch" type="search" placeholder="Search everything in the bank" aria-label="Search the bank">
+          <div class="subtabs" id="bankTabs">
+            <button class="on" data-b="bullets">Bullets</button>
+            <button data-b="summaries">Summaries</button>
+            <button data-b="skills">Skills</button>
+            <button data-b="other">Other lines</button>
+            <button data-b="master">Master facts</button>
+          </div>
+          <label class="small" id="jobSelWrap">Add bullets to role or project <select id="jobSel"></select></label>
+        </div>
+        <div id="bankBody" class="pane-body"></div>
+      </aside>
+
+      <section class="pane" id="editorPane" aria-label="Editor">
+        <div id="structEd" class="pane-body"></div>
+        <div id="mdEd" class="pane-body" hidden>
+          <textarea id="mdArea" spellcheck="false" aria-label="Resume markdown"></textarea>
+          <p class="muted small">Use <code>## Section</code>, <code>### Role</code>, <code>#### Project</code> and <code>- bullet</code> after the three header lines. Select words and use Ctrl+B or Ctrl+I for bold or italic. Restore excluded bullets with “Include in PDF” in Structured mode.</p>
+        </div>
+      </section>
+
+      <section class="pane" id="previewPane" aria-label="Preview">
+        <div class="pane-head">
+          <div id="pvStats" class="chips"><span class="chip muted">Not rendered yet</span></div>
+        </div>
+        <div class="pv-frame"><iframe id="pdf" title="Rendered resume PDF"></iframe></div>
+        <div id="pvChecks" class="pv-checks"></div>
+      </section>
+    </div>
+  </section>
+
+  <section id="v-templates" class="view">
+    <div class="page">
+      <header class="page-head"><p class="eyebrow">Presentation</p><h1>Resume templates</h1>
+        <p>Compare layouts using the same sample, then try one with your own draft. Hiding a layout only changes this browser’s gallery.</p>
+        <button id="newTemplate" class="primary" disabled>Create a template</button></header>
+      <section id="templateInbox" class="template-inbox" aria-label="Unpublished templates" hidden>
+        <h2>Continue a template</h2><p class="muted small">Open a saved proposal to review it or copy its agent brief.</p><div id="requestList"></div>
+      </section>
+      <div class="gallery-bar"><div><label>Preview with draft<select id="galleryDraft" aria-describedby="galleryContext"></select></label><span class="muted small" id="galleryContext">Loading draft…</span></div>
+        <label>Show<select id="templateFilter"><option value="all">My gallery</option><option value="two">Two columns</option><option value="one">One column</option><option value="custom">Custom templates</option><option value="hidden">Hidden layouts</option></select></label>
+        <label>Find a layout<input id="templateSearch" type="search" placeholder="Try projects or education"></label></div>
+      <details class="latex-help"><summary>Use my own LaTeX template</summary>
+        <p>To preview its style here, choose <strong>Create a template</strong> and upload the <code>.tex</code> source. The workshop reads layout settings; it does not run LaTeX.</p>
+        <p>For the exact typesetting, download your draft as editable LaTeX. Use the included <code>resume.tex</code>, or add <code>\input{resume-content.tex}</code> inside your own trusted template. Separate header, main and sidebar files are included for two-column designs.</p>
+        <button id="latexDownload" disabled>Download draft as LaTeX</button> <span id="latexStatus" class="muted small" role="status"></span></details>
+      <p class="muted small" id="columnHint" hidden>Two columns work well for a human reader. Some application systems read across the columns; use a one-column layout when reading order matters.</p>
+      <p class="muted small" id="galleryCount" role="status"></p>
+      <div id="templateGrid" class="template-grid"></div>
+    </div>
+  </section>
+
+  <!-- ===================== LIBRARY ===================== -->
+  <section id="v-library" class="view">
+    <header class="editor-head"><div><p class="eyebrow">Reference</p><h1>Source library</h1></div></header>
+    <div class="lib">
+      <aside class="lib-list">
+        <input id="libSearch" type="search" placeholder="Filter files" aria-label="Filter files">
+        <div id="libFiles"></div>
+      </aside>
+      <article class="lib-view">
+        <div class="lib-bar">
+          <strong id="libTitle" tabindex="-1">Document reader</strong>
+          <span id="libPath" class="muted small"></span>
+          <select id="libJump" aria-label="Jump to heading" hidden></select>
+          <button id="libCopy" class="ghost" hidden>Copy text</button>
+        </div>
+        <div id="libBody" class="md"><p class="empty-state">Choose a source, draft or review from the list to read it here.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== SCORES ===================== -->
+  <section id="v-scores" class="view">
+    <div class="page">
+      <header class="page-head"><p class="eyebrow">Reference</p><h1>Panel feedback</h1>
+      <p>Seven reviewers scored earlier drafts out of ten. These are opinions about the wording they read, not scores for today’s draft or its layout. <button class="linkbtn" data-lib="Reviews">Read the original reviews</button>.</p></header>
+      <div id="standing"></div>
+      <h2 class="group-title">Scorecards by round</h2>
+      <div id="boards" class="boards"></div>
+    </div>
+  </section>
+
+  <!-- ===================== QUESTIONS ===================== -->
+  <section id="v-questions" class="view">
+    <div class="page">
+      <header class="page-head"><p class="eyebrow">Evidence</p><h1>Owner questions</h1>
+      <p>Answer in your own words. An answer can strengthen a bullet, but it never goes into a draft automatically.</p></header>
+      <div class="filter-bar"><label>Show <select id="questionFilter"><option value="all">All questions</option><option value="open">Unanswered</option><option value="done">Answered</option></select></label>
+      <span id="answerStatus" class="muted" role="status"></span></div>
+      <div id="qList"></div>
+      <p id="qEmpty" class="empty-state" hidden>No questions in this group.</p>
+    </div>
+  </section>
+
+  <!-- ===================== NOTES FOR THE NEXT TURN ===================== -->
+  <section id="v-notes" class="view">
+    <div class="page notes-page">
+      <header class="page-head"><p class="eyebrow">Next conversation</p><h1>Private notes</h1>
+      <p>Leave a question, a correction, or a thought for the next turn. Saving keeps it on this machine. When you message me again, I’ll read it.</p></header>
+      <div class="notes-card">
+        <label for="ownerNotes">Your note</label>
+        <textarea id="ownerNotes" maxlength="50000" spellcheck="true" disabled placeholder="Which line sounds like you? What still needs changing?"></textarea>
+        <div class="notes-footer">
+          <span id="notesStatus" class="muted" role="status" aria-live="polite">Loading saved note…</span>
+          <span id="notesLength" class="muted small">0 / 50,000</span>
+          <button id="saveNotes" class="primary" disabled>Save note</button>
+        </div>
+      </div>
+      <p class="muted small notes-path">Stored locally at <code>data/resumes/workshop/owner_notes.md</code>. It is not sent anywhere. You can also edit it as a Markdown file.</p>
+    </div>
+  </section>
+</main>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal-head"><strong id="mTitle"></strong><button id="mClose" class="ghost" aria-label="Close">Close</button></div>
+    <div id="mBody"></div>
+  </div>
+</div>
+
+<script src="/review.js"></script>
+<script src="/template-maker.js"></script>
+<script src="/studio.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

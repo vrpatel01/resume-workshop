@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# PRIVATE DATA. Your own resumes, profile, drafts and reviews live in workspace/ and must never be committed.
+# A fresh clone has no workspace/: the first run creates it from the demo data in examples/home/.
+/workspace/
+
+# Safety net behind the line above: this repository holds code and demo data only.
+/data/
+/config/
+*.pdf
+.env
+*.tmp
+.demo-data

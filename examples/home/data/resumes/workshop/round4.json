@@ -1,0 +1,393 @@
+{
+  "jobs": {
+    "main": {
+      "match": "example corp",
+      "heading": "Software Developer, Example Corp (October 2023 – Present | Springfield, USA)",
+      "label": "Example Corp"
+    },
+    "early": {
+      "match": "early co",
+      "heading": "Python Developer (Intern), Early Co (June 2022 – August 2022 | Springfield, USA)",
+      "label": "Earlier role",
+      "fallback_bullet": "Worked on Django applications and handled merges from development to production with minimal downtime."
+    }
+  },
+  "round": "demo",
+  "experience_projects": [],
+  "created": "2026-01-01",
+  "about": "Demo review bank (fictional). One achievement at a time: pick a wording, edit it, or skip it; your choices compose into a draft.",
+  "format": {
+    "title": "Demo house format",
+    "rules": [
+      "A one-line descriptor under the employer says what the work is.",
+      "Lead each bullet with the thing you built or changed."
+    ],
+    "reference_name": "a sample",
+    "from_reference": [
+      "A descriptor line under the employer."
+    ],
+    "not_from_reference": [
+      "Stock phrases."
+    ]
+  },
+  "research": [
+    {
+      "title": "Demo note",
+      "url": "https://example.org/",
+      "takeaway": "Replace with your own research.",
+      "strength": "n/a"
+    }
+  ],
+  "new_questions": [],
+  "items": [
+    {
+      "id": "title",
+      "group": "title",
+      "order": 0,
+      "title": "Title line",
+      "why": "The first thing a reader sees under your name.",
+      "ceiling": "Must match your real title.",
+      "avoid": [],
+      "unlock": [],
+      "defence": "",
+      "evidence": [
+        {
+          "id": "ID-1",
+          "text": "Software developer at Example Corp since Oct 2023."
+        }
+      ],
+      "candidates": [
+        {
+          "id": "a",
+          "label": "Plain",
+          "shape": "current",
+          "recommended": true,
+          "src": [
+            "ID-1"
+          ],
+          "text": "Software Developer | Python Backend",
+          "why": "States the real title and the stack."
+        },
+        {
+          "id": "b",
+          "label": "Data-leaning",
+          "shape": "general",
+          "recommended": false,
+          "src": [
+            "ID-1"
+          ],
+          "text": "Software Developer | Data and Reporting",
+          "why": "For reporting and data roles."
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "group": "summary",
+      "order": 1,
+      "title": "Summary",
+      "why": "Two lines that say what you build and what proves it.",
+      "ceiling": "No claim the master does not support.",
+      "avoid": [],
+      "unlock": [],
+      "defence": "",
+      "evidence": [
+        {
+          "id": "EX-1",
+          "text": "Cut report latency by 40% across 3 services."
+        }
+      ],
+      "candidates": [
+        {
+          "id": "a",
+          "label": "Tests first",
+          "shape": "backend",
+          "recommended": true,
+          "src": [
+            "EX-1"
+          ],
+          "text": "Software developer who builds small, dependable Python services and the tests that keep them honest.",
+          "why": "Plain, specific, no stock phrases."
+        },
+        {
+          "id": "b",
+          "label": "Reporting",
+          "shape": "balanced",
+          "recommended": false,
+          "src": [
+            "EX-1"
+          ],
+          "text": "Developer who turns slow, manual reporting into fast, checked, self-service tools.",
+          "why": "Leads with the outcome."
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "group": "skills",
+      "order": 2,
+      "title": "Technical skills",
+      "why": "Only skills the master verifies, grouped so a screener finds them.",
+      "ceiling": "Verified skills only.",
+      "avoid": [],
+      "unlock": [],
+      "defence": "",
+      "evidence": [
+        {
+          "id": "SK-1",
+          "text": "Python, SQL, PostgreSQL, FastAPI, Docker, Git, automated testing."
+        }
+      ],
+      "candidates": [
+        {
+          "id": "a",
+          "label": "Backend",
+          "shape": "balanced",
+          "recommended": true,
+          "src": [
+            "SK-1"
+          ],
+          "text": "Backend skills",
+          "why": "Groups by purpose.",
+          "lines": [
+            "Languages: Python, SQL",
+            "Backend: FastAPI, PostgreSQL",
+            "Tools: Docker, Git, automated testing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "company",
+      "group": "company",
+      "order": 3,
+      "title": "What Example Corp does",
+      "why": "One line under the employer saying what the work is.",
+      "ceiling": "Say what the company does, not how great it is.",
+      "avoid": [],
+      "unlock": [],
+      "defence": "",
+      "evidence": [
+        {
+          "id": "EX-0",
+          "text": "Example Corp makes order-management software for small shops."
+        }
+      ],
+      "candidates": [
+        {
+          "id": "a",
+          "label": "Descriptor",
+          "shape": "balanced",
+          "recommended": true,
+          "src": [
+            "EX-0"
+          ],
+          "text": "*Order-management software for small shops*",
+          "why": "Tells the reader the domain."
+        },
+        {
+          "id": "b",
+          "label": "None",
+          "shape": "none",
+          "recommended": false,
+          "src": [],
+          "text": "",
+          "why": "Leave the line out."
+        }
+      ]
+    },
+    {
+      "id": "latency",
+      "group": "experience",
+      "order": 4,
+      "title": "Report latency",
+      "why": "The headline: a system, a measured change and the method.",
+      "ceiling": "40% across 3 services is the supported figure.",
+      "avoid": [],
+      "unlock": [],
+      "defence": "",
+      "evidence": [
+        {
+          "id": "EX-1",
+          "text": "Cut report latency by 40% across 3 services by adding caching and indexing to the reporting API."
+        }
+      ],
+      "candidates": [
+        {
+          "id": "a",
+          "label": "Balanced",
+          "shape": "balanced",
+          "recommended": true,
+          "src": [
+            "EX-1"
+          ],
+          "text": "Cut report latency by 40% across 3 services by adding caching and indexing to the reporting API.",
+          "why": "Names the system, the change and the method."
+        },
+        {
+          "id": "b",
+          "label": "Short",
+          "shape": "short",
+          "recommended": false,
+          "src": [
+            "EX-1"
+          ],
+          "text": "Cut report latency 40% across 3 services with caching and indexing.",
+          "why": "Shorter; loses the word API."
+        }
+      ],
+      "job": "example corp",
+      "core": true
+    },
+    {
+      "id": "lookup",
+      "group": "experience",
+      "order": 5,
+      "title": "Order lookup tool",
+      "why": "Shows initiative and a user other than engineers.",
+      "ceiling": "Say who measured the 2 hours once you know.",
+      "avoid": [],
+      "unlock": [
+        "q-lookup-measure"
+      ],
+      "defence": "",
+      "evidence": [
+        {
+          "id": "EX-2",
+          "text": "Replaced a 2 hour manual lookup with a 10 minute self-service step."
+        }
+      ],
+      "candidates": [
+        {
+          "id": "a",
+          "label": "Plain",
+          "shape": "balanced",
+          "recommended": true,
+          "src": [
+            "EX-2"
+          ],
+          "text": "Built an internal FastAPI service that lets support staff look up order status without asking engineering.",
+          "why": "Says what and for whom."
+        },
+        {
+          "id": "b",
+          "label": "With the change",
+          "shape": "decision",
+          "recommended": false,
+          "src": [
+            "EX-2"
+          ],
+          "text": "Replaced a 2 hour manual order lookup with a 10 minute self-service step in an internal FastAPI tool.",
+          "why": "Adds the measured change; confirm the measurement first."
+        }
+      ],
+      "job": "example corp",
+      "core": true
+    },
+    {
+      "id": "releases",
+      "group": "experience",
+      "order": 6,
+      "title": "Releases (swap-in)",
+      "why": "A reliability line to swap in for roles that care about delivery.",
+      "ceiling": "12 releases through 3 environments.",
+      "avoid": [],
+      "unlock": [
+        "q-own-part"
+      ],
+      "defence": "",
+      "evidence": [
+        {
+          "id": "EX-4",
+          "text": "Shipped 12 versioned releases through 3 environments with a written release checklist."
+        }
+      ],
+      "candidates": [
+        {
+          "id": "a",
+          "label": "Plain",
+          "shape": "balanced",
+          "recommended": true,
+          "src": [
+            "EX-4"
+          ],
+          "text": "Shipped 12 versioned releases through 3 environments with a written release checklist.",
+          "why": "Plain count and method."
+        }
+      ],
+      "job": "example corp",
+      "core": false
+    },
+    {
+      "id": "intern",
+      "group": "internship",
+      "order": 7,
+      "title": "Early Co internship",
+      "why": "One line is enough for a short internship.",
+      "ceiling": "Keep it to what the master says.",
+      "avoid": [],
+      "unlock": [],
+      "defence": "",
+      "evidence": [
+        {
+          "id": "EC-1",
+          "text": "Worked on Django applications and handled merges from development to production with minimal downtime."
+        }
+      ],
+      "candidates": [
+        {
+          "id": "a",
+          "label": "Plain",
+          "shape": "balanced",
+          "recommended": true,
+          "src": [
+            "EC-1"
+          ],
+          "text": "Worked on Django applications and handled merges from development to production with minimal downtime.",
+          "why": "As the master says."
+        }
+      ],
+      "job": "early co"
+    },
+    {
+      "id": "shelves",
+      "group": "projects",
+      "order": 8,
+      "title": "Open Shelves project",
+      "why": "A shipped project is evidence a job title is not.",
+      "ceiling": "5 libraries is the supported figure.",
+      "avoid": [],
+      "unlock": [],
+      "defence": "",
+      "evidence": [
+        {
+          "id": "OS-1",
+          "text": "Published a searchable index of community lending collections for 5 local libraries."
+        }
+      ],
+      "candidates": [
+        {
+          "id": "a",
+          "label": "Plain",
+          "shape": "balanced",
+          "recommended": true,
+          "src": [
+            "OS-1"
+          ],
+          "text": "Open Shelves",
+          "why": "A heading and one line.",
+          "lines": [
+            {
+              "t": "h3",
+              "x": "Open Shelves | Python, SQL"
+            },
+            {
+              "t": "b",
+              "x": "Published a searchable index of community lending collections for 5 local libraries, with clear instructions for maintainers."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

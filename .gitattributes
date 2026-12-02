@@ -1,0 +1,17 @@
+# Normalize line endings. Shell scripts MUST be LF — they run inside Linux containers
+# (Docker / WSL); CRLF breaks the shebang line and any `bash -n` validation. This file exists
+# because of exactly that failure: "LF will be replaced by CRLF the next time Git touches it"
+# on a *.sh build script, followed by the container silently failing to run it.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.sh text eol=lf
+gradlew text eol=lf
+
+# Treat known binaries as binary — don't let git line-ending normalization touch them.
+*.png binary
+*.jpg binary
+*.jar binary
+*.keystore binary
+*.jks binary
+*.pdf binary
+*.ttf binary

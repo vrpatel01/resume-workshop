@@ -1,0 +1,8 @@
+# Resume Workshop dependencies
+pyyaml>=6.0            # profile and registry files
+pdfplumber>=0.10.0     # reading PDFs and inspecting built PDFs
+python-docx>=1.0.0     # reading a .docx resume
+reportlab>=4.0.0       # building the PDF
+
+# Tests (the browser tests also need `pip install playwright` and `playwright install chromium`; they skip if absent)
+pytest>=8.0.0

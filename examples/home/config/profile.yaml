@@ -1,0 +1,18 @@
+# A fictional profile. The engine reads only: personal.first_name, personal.last_name,
+# professional.years_of_experience and skills (the verified-skills list for the truthfulness gate).
+personal:
+  first_name: Ada
+  last_name: Example
+  email: ada@example.org
+  location: Springfield
+professional:
+  current_title: Software Developer
+  years_of_experience: 3
+skills:
+  - Python
+  - SQL
+  - PostgreSQL
+  - FastAPI
+  - Docker
+  - Git
+  - Automated testing
