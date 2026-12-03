@@ -3,11 +3,20 @@
     python scripts/make_screenshots.py     # retake the screenshots first, if the screens changed
     python scripts/make_slideshow.py       # then rebuild docs/screenshots/tour.gif
 
+For another site (a portfolio, say) that wants a small animated WebP and a still frame instead of the GIF:
+
+    python scripts/make_slideshow.py --webp tour.webp --still tour-still.webp
+
+The WebP plays three times and then rests on the draft editor; the still is that same frame, for people who ask their system
+to reduce motion.
+
 It only reads the PNGs in docs/screenshots/ (which come from the fictional demo data) and adds a caption under each one.
 It never touches workspace/. Needs Pillow (installed with reportlab's dependencies, or `pip install pillow`).
 """
 from __future__ import annotations
 
+import argparse
+import io
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -61,7 +70,35 @@ def frame(png: Path, title: str, sentence: str, fonts) -> Image.Image:
     return canvas
 
 
+def webp_bytes(frames: list[Image.Image], quality: int, loop: int) -> bytes:
+    buffer = io.BytesIO()
+    frames[0].save(buffer, "WEBP", save_all=True, append_images=frames[1:], duration=int(SECONDS_PER_SLIDE * 1000), loop=loop,
+                   quality=quality, method=6)
+    return buffer.getvalue()
+
+
+def make_webp(frames: list[Image.Image], webp: Path | None, still: Path | None) -> None:
+    """Animated WebP (three plays, then it rests on the draft editor) and that last frame as a still image."""
+    rest = [i for i, (name, _, _) in enumerate(SLIDES) if name.startswith("03-")][0]
+    ordered = frames[:rest] + frames[rest + 1:] + [frames[rest]]
+    if webp:
+        quality = 60
+        data = webp_bytes(ordered, quality, loop=3)
+        while len(data) > 190_000 and quality > 20:   # stay inside a 200 KB budget
+            quality -= 5
+            data = webp_bytes(ordered, quality, loop=3)
+        webp.write_bytes(data)
+        print(f"saved {webp} ({len(data) // 1024} KB, quality {quality})")
+    if still:
+        frames[rest].save(still, "WEBP", quality=80, method=6)
+        print(f"saved {still} ({still.stat().st_size // 1024} KB)")
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Build the animated tour from the demo screenshots.")
+    parser.add_argument("--webp", type=Path, help="also write an animated WebP here")
+    parser.add_argument("--still", type=Path, help="also write the draft-editor frame as a still WebP here")
+    args = parser.parse_args()
     fonts = load_fonts()
     frames = []
     for name, title, sentence in SLIDES:
@@ -69,6 +106,9 @@ def main() -> int:
         if not path.is_file():
             raise SystemExit(f"missing {path.name}: run scripts/make_screenshots.py first")
         frames.append(frame(path, title, sentence, fonts))
+    if args.webp or args.still:
+        make_webp(frames, args.webp, args.still)
+        return 0
     # one shared palette keeps colours steady between slides and the file small
     sheet = Image.new("RGB", (WIDTH, HEIGHT * len(frames)))
     for i, f in enumerate(frames):
