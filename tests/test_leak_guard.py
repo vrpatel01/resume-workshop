@@ -147,6 +147,27 @@ def test_screenshots_are_allowed_only_as_small_pngs_in_the_screenshots_folder(re
     assert "elsewhere.png: is a binary file" in kinds(guard.scan(repo))
 
 
+def test_the_animated_tour_is_allowed_only_as_a_real_gif_in_the_screenshots_folder(repo):
+    shots = repo / "docs" / "screenshots"
+    shots.mkdir(parents=True)
+    (shots / "tour.gif").write_bytes(b"GIF89a" + bytes(1000))
+    assert guard.scan(repo) == []
+    (shots / "tour.gif").write_bytes(b"GIF89a" + bytes(2_100_000))
+    assert "screenshot larger" in kinds(guard.scan(repo))
+    (shots / "tour.gif").write_bytes(b"MZ-not-an-image" + bytes(100))
+    assert "does not look like a real GIF" in kinds(guard.scan(repo))
+    (shots / "tour.gif").unlink()
+    (repo / "elsewhere.gif").write_bytes(b"GIF89a" + bytes(10))
+    assert "elsewhere.gif: is a binary file" in kinds(guard.scan(repo))
+
+
+def test_a_file_named_png_that_is_not_a_png_is_blocked(repo):
+    shots = repo / "docs" / "screenshots"
+    shots.mkdir(parents=True)
+    (shots / "fake.png").write_bytes(b"%PDF-1.4 hidden document")
+    assert "does not look like a real PNG" in kinds(guard.scan(repo))
+
+
 def test_a_deliberately_public_string_is_ignored_but_the_rest_of_the_line_is_still_checked(repo):
     real_workspace(repo)
     (repo / "workspace" / ".public-allowed.txt").write_text("github.com/qmarlowe/project\n", encoding="utf-8")

@@ -7,7 +7,7 @@
 A private, local site for drafting resumes you can stand behind. Nothing is uploaded, nothing is rewritten for you,
 and a bullet that says more than your facts support gets flagged before it reaches a PDF.
 
-<img src="docs/screenshots/03-draft-editor.png" alt="The draft editor: editable resume on the left, the real rendered PDF on the right" width="900">
+<img src="docs/screenshots/tour.gif" alt="A slideshow of the seven screens: overview, review wording, draft editor, templates, source library, owner questions and a phone view" width="900">
 
 </div>
 
@@ -24,16 +24,35 @@ Most resume tools write for you. This one helps you write it yourself, honestly:
 
 ## A quick tour
 
-| | |
-|---|---|
-| **Overview.** Pick up where you left off: your current draft, what is decided, what is still open. | <img src="docs/screenshots/01-overview.png" alt="Overview screen" width="420"> |
-| **Review wording.** One achievement at a time, with the evidence behind it. Keyboard-driven: number keys choose a wording, `E` edits, `S` skips, `N` jumps to the next undecided item. | <img src="docs/screenshots/02-review-wording.png" alt="Review wording screen" width="420"> |
-| **Templates.** Compare 14 layouts on the same sample, then apply one to your draft without changing a word of it. | <img src="docs/screenshots/04-templates.png" alt="Templates screen" width="420"> |
-| **Source library.** Read your master source, drafts and past resumes in one place. | <img src="docs/screenshots/05-source-library.png" alt="Source library screen" width="420"> |
-| **Owner questions.** The facts only you know, asked once, with the reason each one matters. | <img src="docs/screenshots/06-owner-questions.png" alt="Owner questions screen" width="420"> |
-| **On a phone.** The layout adapts to small screens. | <img src="docs/screenshots/07-on-a-phone.png" alt="The review screen on a phone" width="200"> |
+Seven screens, one at a time. Every image uses the built-in fictional demo person, "Ada Example".
 
-*All screenshots use the built-in fictional demo person, "Ada Example".*
+**1. Overview.** Pick up where you left off: your draft, what is decided, what is still open.
+
+<p align="center"><img src="docs/screenshots/01-overview.png" alt="The overview screen" width="900"></p>
+
+**2. Review wording.** One achievement at a time, with the evidence behind it. Keys: `1`-`9` choose a wording, `E` edits, `S` skips, `N` jumps to the next undecided item.
+
+<p align="center"><img src="docs/screenshots/02-review-wording.png" alt="The review wording screen" width="900"></p>
+
+**3. Draft editor.** Edit on the left; the right side is the real PDF, rebuilt with every check.
+
+<p align="center"><img src="docs/screenshots/03-draft-editor.png" alt="The draft editor with the rendered PDF beside it" width="900"></p>
+
+**4. Templates.** Compare 14 layouts on the same sample, then apply one without changing a word.
+
+<p align="center"><img src="docs/screenshots/04-templates.png" alt="The templates screen" width="900"></p>
+
+**5. Source library.** Your master source, drafts and past resumes in one place.
+
+<p align="center"><img src="docs/screenshots/05-source-library.png" alt="The source library screen" width="900"></p>
+
+**6. Owner questions.** The facts only you know, asked once, with the reason each one matters.
+
+<p align="center"><img src="docs/screenshots/06-owner-questions.png" alt="The owner questions screen" width="900"></p>
+
+**7. On a phone.** The layout adapts to small screens.
+
+<p align="center"><img src="docs/screenshots/07-on-a-phone.png" alt="The review screen on a phone" width="280"></p>
 
 ## Quick start
 
@@ -99,6 +118,7 @@ python scripts/resume_workshop/serve.py [port]        # the site (default port 8
 python -m src.resume.build_flavor workspace/data/resumes/flavors/<Flavor>.md   # build and check one PDF
 python -m pytest                                       # tests (they use the demo data only)
 python scripts/make_screenshots.py                     # retake the README screenshots from the demo data
+python scripts/make_slideshow.py                      # rebuild the animated tour (docs/screenshots/tour.gif) from them
 ```
 
 ## Good to know
@@ -119,7 +139,7 @@ python scripts/make_screenshots.py                     # retake the README scree
 | `scripts/check_no_personal_data.py` | The leak guard |
 | `examples/home/` | The fictional demo workspace, copied to `workspace/` on first run |
 | `tests/` | Tests, run against a throwaway copy of the demo data |
-| `docs/` | Process and design guides, and the README screenshots |
+| `docs/` | Process and design guides, and the README screenshots and animated tour |
 
 ## Contributing
 

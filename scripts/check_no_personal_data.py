@@ -38,7 +38,8 @@ SECRETS = (
 )
 BLOCKED_SUFFIXES = {".pdf", ".docx", ".doc", ".zip", ".7z", ".rar", ".db", ".sqlite", ".pem", ".key", ".p12", ".pfx"}
 MAX_BYTES = 1_500_000
-MAX_SCREENSHOT_BYTES = 600_000
+# images allowed in docs/screenshots/ only: suffix -> (first bytes, size cap)
+IMAGE_KINDS = {".png": (bytes([137]) + b"PNG", 600_000), ".gif": (b"GIF8", 2_000_000)}
 
 
 @dataclass(frozen=True)
@@ -137,11 +138,15 @@ def scan(root: Path, files: list[str] | None = None, terms: list[tuple[str, str]
         if path.suffix.lower() in BLOCKED_SUFFIXES:
             found.append(Finding(rel, f"is a {path.suffix.lower()} file (documents, archives, databases and keys are not published)"))
             continue
-        if path.suffix.lower() == ".png" and rel.startswith("docs/screenshots/"):
-            # README screenshots, made only from the demo data by scripts/make_screenshots.py. Pixels cannot be scanned, so the
-            # rule is: only that folder, only PNG, and a size cap. Look at every new screenshot before committing it.
-            if path.stat().st_size > MAX_SCREENSHOT_BYTES:
-                found.append(Finding(rel, f"is a screenshot larger than {MAX_SCREENSHOT_BYTES // 1000} KB"))
+        if path.suffix.lower() in IMAGE_KINDS and rel.startswith("docs/screenshots/"):
+            # README screenshots and the animated tour, made only from the demo data by scripts/make_screenshots.py and
+            # scripts/make_slideshow.py. Pixels cannot be scanned, so the rule is: only that folder, only PNG or GIF (checked
+            # by their first bytes, not just the name), and a size cap. Look at every new image before committing it.
+            magic, limit = IMAGE_KINDS[path.suffix.lower()]
+            if not path.read_bytes()[:4].startswith(magic):
+                found.append(Finding(rel, f"does not look like a real {path.suffix.lower()[1:].upper()} image"))
+            elif path.stat().st_size > limit:
+                found.append(Finding(rel, f"is a screenshot larger than {limit // 1000} KB"))
             continue
         if path.name == "profile.yaml" and parts[0] != "examples":
             found.append(Finding(rel, "is a profile.yaml outside examples/"))
