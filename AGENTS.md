@@ -21,6 +21,8 @@ Working: the engine (`src/resume/`), the local site (`scripts/resume_workshop/`)
 - `src/config_loader.py`: the one place that finds the workspace (`RESUME_HOME`, else `workspace/`, created from
   `examples/home/` on first run) and reads the profile. Nothing else hard-codes a path to data or a person.
 - `src/resume/`: parsing, truthfulness and drift checks against `MASTER_SOURCE.md`, PDF layouts (reportlab), panel gate.
+- `src/resume/cli.py`: JSON commands (`python -m src.resume.cli ...`) for programs that cannot import this package because they have their own `src`
+  (a calling project runs them with `RESUME_HOME` set to its own data folder).
 - `scripts/resume_workshop/`: a stdlib HTTP server and a plain JS front end. Binds to 127.0.0.1; writes only under
   `data/resumes/workshop/`; reads only from the workspace and the guides in `docs/`.
 
